@@ -17,6 +17,8 @@ Este guia prepara um ambiente de desenvolvimento, um de homologação e a produ�
 | `RATE_LIMIT_SECRET` | Necessária para gravar eventos e orçamentos quando `AUTH_SECRET` estiver ausente. Preferível como segredo independente | Gere com `openssl rand -base64 32`. Se ficar em branco, a aplicação usa `AUTH_SECRET`. |
 | `PAGESPEED_API_KEY` | Obrigatória para habilitar o Raio-X | Crie em Google Cloud **APIs e serviços → Credenciais**, com restrição para PageSpeed Insights API. Use só no servidor. |
 | `PAGESPEED_DAILY_BUDGET` | Opcional | Inteiro de 1 a 1000. O padrão é 50 novas chamadas ao Google por dia UTC. Escolha de acordo com a cota do projeto Google. |
+| `PAGESPEED_CACHE_HOURS` | Opcional | Validade dos novos resultados em horas, entre 1 e 168. Padrão: 6. |
+| `ANALYTICS_RETENTION_DAYS` | Opcional | Janela para a rotina de retenção, entre 1 e 90 dias. Padrão: 90. |
 | `PREVIEW_ORIGIN` | Opcional, para proxy de homologação externo | Origem HTTPS exata, sem caminho. Use apenas quando o proxy exigir um alias de origem aceito pelas APIs públicas. |
 
 Na Vercel, `VERCEL`, `VERCEL_URL` e `VERCEL_ENV` são variáveis de sistema. Habilite **Automatically expose System Environment Variables** se o projeto estiver configurado para ocultá-las. Mantenha `NODE_ENV` sob controle do Next.js. Não copie valores de teste da pasta `tests`.
@@ -50,7 +52,7 @@ Na Vercel, `VERCEL`, `VERCEL_URL` e `VERCEL_ENV` são variáveis de sistema. Hab
 
 ## 4. Preparar a Vercel
 
-1. Depois de autorizada a publicação, importe o repositório `anonimatoo/MyLandingpage`. Escolha o preset **Next.js**, a raiz do checkout como Root Directory e Node.js 24. Use as configurações padrão de build do Next.js. As migrações devem apontar para o banco deliberadamente selecionado fora do build.
+1. Abra o projeto existente `meuprojeto` na equipe `clayron-silva-s-projects`. Em **Settings → Git**, verifique a conexão com `anonimatoo/MyLandingpage` e confirme `main` como branch de produção antes de enviar alterações para `homologacao`. Escolha o preset **Next.js**, a raiz do checkout como Root Directory e Node.js 24. Use as configurações padrão de build do Next.js. As migrações devem apontar para o banco deliberadamente selecionado fora do build.
 2. Em **Settings → Domains**, configure o domínio de homologação ou produção e ajuste o DNS conforme a Vercel indicar. Aguarde a validação e o HTTPS. Para a produção, use o domínio final no OAuth, em `AUTH_URL` e em `NEXT_PUBLIC_SITE_URL`.
 3. Em **Settings → Environment Variables**, cadastre os valores do ambiente correspondente. Selecione separadamente os escopos **Production**, **Preview** e, se desejar sincronizar configurações, **Development**. Use uma branch Neon isolada e credenciais próprias em cada escopo. Marque os valores privados como sensíveis quando a plataforma oferecer essa opção. O runtime não precisa da URL de migração se o Drizzle roda fora da Vercel.
 4. Gere uma Preview e verifique o status de build, o sitemap/noindex esperado e o console da função. Use um alias estável com credenciais de homologação para os testes OAuth. A publicação no domínio final depende de aprovação. Mudanças de variáveis precisam de um build/deploy novo para valerem no site publicado.

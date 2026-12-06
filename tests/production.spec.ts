@@ -53,7 +53,7 @@ test("navegador grava visualizações e cliques consentidos e deduplica reenvio"
 
   const promo = page
     .locator("#oferta")
-    .getByRole("link", { name: "Quero garantir minha Landing Page" });
+    .getByRole("link", { name: "Quero minha Landing Page" });
   await expect(promo).toHaveAttribute(
     "href",
     /^https:\/\/wa.me\/5513991052512\?/,

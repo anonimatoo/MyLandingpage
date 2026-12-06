@@ -264,7 +264,15 @@ function SectionTitle({
     </div>
   );
 }
-function Contact({ site, preview }: { site: Site; preview: boolean }) {
+function Contact({
+  site,
+  preview,
+  message,
+}: {
+  site: Site;
+  preview: boolean;
+  message?: string;
+}) {
   const [state, setState] = useState("");
   const submission = useRef<{ id: string; fields: string } | null>(null);
   const inFlight = useRef(false);
@@ -342,7 +350,13 @@ function Contact({ site, preview }: { site: Site; preview: boolean }) {
           </label>
           <label className="wide">
             Sobre o projeto
-            <textarea name="message" required minLength={10} maxLength={2000} />
+            <textarea
+              name="message"
+              defaultValue={message}
+              required
+              minLength={10}
+              maxLength={2000}
+            />
           </label>
           <label hidden>
             Site
@@ -659,6 +673,12 @@ export default function Landing({
                 )}
               </h1>
               <p className="hero-description">{site.intro}</p>
+              {promotionVisible && (
+                <p className="hero-price">
+                  Landing Page profissional por{" "}
+                  <strong>{money(site.promotion.price)}</strong>
+                </p>
+              )}
               <div className="hero-actions">
                 <Whats
                   site={site}
@@ -674,6 +694,9 @@ export default function Landing({
                   </a>
                 )}
               </div>
+              <button className="text-button hero-demo" onClick={learn}>
+                <CircleHelp size={17} /> O que é uma Landing Page?
+              </button>
               {site.tools.includes("simulador") && (
                 <button
                   className="text-button hero-demo"
@@ -1281,6 +1304,14 @@ export default function Landing({
               tool={dialog.tool}
               site={site}
               segment={dialog.segment}
+              onQuote={(message) =>
+                setDialog({
+                  title: "Enviar solicitação de orçamento",
+                  content: (
+                    <Contact site={site} preview={preview} message={message} />
+                  ),
+                })
+              }
             />
           ) : (
             dialog.content

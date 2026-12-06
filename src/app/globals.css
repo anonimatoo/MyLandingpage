@@ -4,15 +4,15 @@
 
 :root {
   color-scheme: dark;
-  --bg: #080d19;
+  --bg: #05070d;
   --header: #0a101d;
   --surface: #0d1526;
   --surface2: #111c32;
-  --text: #f4f6ff;
-  --muted: #a8b4ca;
+  --text: #ffffff;
+  --muted: #94a3b8;
   --line: #202b42;
-  --brand-blue: #3767ff;
-  --brand-cyan: #51baff;
+  --brand-blue: #2563eb;
+  --brand-cyan: #00d9ff;
   --accent: #91b7ff;
   --strong: #3860ed;
   --shadow: 0 20px 65px #03071580;
@@ -333,6 +333,13 @@ em {
   max-width: 480px;
   margin-top: 22px;
   line-height: 1.66;
+}
+.hero-price {
+  margin-top: 1rem;
+  color: var(--muted);
+}
+.hero-price strong {
+  color: var(--text);
 }
 .hero-actions,
 .button-row,

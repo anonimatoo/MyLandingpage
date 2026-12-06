@@ -69,6 +69,7 @@ export const segments = [
   "Estética",
   "Clínicas de estética",
   "Cabeleireiros",
+  "Salões de beleza",
   "Barbearias",
   "Manicures",
   "Dentistas",
@@ -89,6 +90,7 @@ export const segments = [
   "Academias",
   "Pet shops",
   "Serviços profissionais",
+  "Profissionais autônomos",
   "Empreendedores",
   "Empresas",
 ];
@@ -184,14 +186,14 @@ export const defaults: Site = {
   headline:
     "Transformamos ideias em soluções digitais que geram oportunidades.",
   intro:
-    "Landing Pages profissionais, sistemas personalizados e ferramentas digitais para quem quer fortalecer sua presença online e criar novas oportunidades.",
+    "Landing Pages profissionais, ferramentas inteligentes, sistemas personalizados e soluções digitais desenvolvidas para destacar seu negócio.",
   slogan: "Tecnologia, criatividade e inovação para impulsionar seu negócio.",
   about:
     "A CS SOLUÇÕES DIGITAIS nasceu com o propósito de transformar necessidades reais em soluções tecnológicas eficientes. Desenvolvemos páginas profissionais, ferramentas digitais, sistemas e automações que ajudam profissionais e empresas a fortalecer sua presença digital, otimizar processos e criar novas oportunidades.",
   whatsapp: "5513991052512",
-  appearance: { blue: "#3767ff", cyan: "#51baff", logo: "", photo: "" },
+  appearance: { blue: "#2563eb", cyan: "#00d9ff", logo: "", photo: "" },
   promotion: {
-    name: "Promoção de fim de ano",
+    name: "Landing Page profissional",
     subtitle: "Seu negócio merece uma presença digital profissional.",
     description:
       "Landing Page profissional desenvolvida para apresentar seu negócio, valorizar seus serviços e facilitar o contato com novos clientes.",
@@ -200,7 +202,7 @@ export const defaults: Site = {
     starts: "",
     ends: "",
     image: "",
-    button: "Quero garantir minha Landing Page",
+    button: "Quero minha Landing Page",
     benefits: [
       "Design moderno e profissional",
       "Página personalizada",
@@ -234,7 +236,17 @@ export const defaults: Site = {
       "layers",
     ],
     [
-      "Aplicativos",
+      "Sistemas SaaS",
+      "Produtos web com gestão de contas, planos e assinaturas.",
+      "layers",
+    ],
+    [
+      "Sistemas administrativos",
+      "Centralize cadastros, rotinas de atendimento e dados da operação.",
+      "chart",
+    ],
+    [
+      "Aplicativos web",
       "Aplicações digitais adaptadas às necessidades da sua operação.",
       "mobile",
     ],
@@ -399,6 +411,55 @@ export const defaults: Site = {
       "#235aca",
       "#17243e",
     ],
+    [
+      "Salão Aurora",
+      "Salões de beleza",
+      "Agende um momento para cuidar do seu estilo",
+      "#9a4263",
+      "#39263d",
+    ],
+    [
+      "Clínica Horizonte",
+      "Clínicas de estética",
+      "Descubra cuidados estéticos para a sua rotina",
+      "#487a6c",
+      "#23463d",
+    ],
+    [
+      "Consultório Sorriso",
+      "Dentistas",
+      "Agende uma avaliação para cuidar do seu sorriso",
+      "#13718b",
+      "#193a55",
+    ],
+    [
+      "Costa Advocacia",
+      "Advogados",
+      "Conheça as áreas de atuação do escritório",
+      "#81613d",
+      "#352a20",
+    ],
+    [
+      "Treino em Movimento",
+      "Personal trainers",
+      "Encontre um plano de treino para sua rotina",
+      "#327448",
+      "#172e21",
+    ],
+    [
+      "Mesa da Vila",
+      "Restaurantes",
+      "Confira o cardápio e reserve sua mesa",
+      "#a3492f",
+      "#4a251b",
+    ],
+    [
+      "Marina Ribeiro",
+      "Profissionais autônomos",
+      "Conheça meus serviços e solicite um orçamento",
+      "#6655a2",
+      "#30264c",
+    ],
   ].map(([name, segment, title, primary, secondary]) => ({
     name,
     segment,
@@ -416,7 +477,7 @@ export const defaults: Site = {
   },
   buttons: {
     quote: "Solicitar orçamento",
-    hero: "Quero minha Landing Page",
+    hero: "Solicitar orçamento",
     demo: "Experimentar uma demonstração",
   },
 };

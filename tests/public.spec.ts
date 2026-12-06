@@ -13,7 +13,9 @@ test("página, promoção, acessibilidade do modal, tema e WhatsApp", async ({
     "href",
     /^https:\/\/wa.me\/5513991052512\?text=/,
   );
-  const guide = page.getByRole("button", { name: "O que é uma Landing Page?" });
+  const guide = page
+    .locator("#inicio")
+    .getByRole("button", { name: "O que é uma Landing Page?" });
   await guide.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
@@ -93,7 +95,11 @@ test("diagnóstico, cálculo e orçamento", async ({ page }) => {
   await expect(
     dialog.getByRole("link", { name: "Enviar resumo pelo WhatsApp" }),
   ).toBeVisible();
-  await expect(dialog.locator("pre")).toContainText("análise personalizada");
+  await expect(dialog.locator("pre")).toContainText(/R\$\s*700,00/);
+  await dialog.getByRole("button", { name: "Enviar pelo formulário" }).click();
+  await expect(dialog.getByLabel("Sobre o projeto")).toHaveValue(
+    /R\$\s*700,00/,
+  );
 });
 test("gerador de link exporta QR e cartão exporta imagem", async ({ page }) => {
   await page
