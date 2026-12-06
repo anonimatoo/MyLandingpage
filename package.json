@@ -1,0 +1,68 @@
+{
+  "name": "cs-solucoes-digitais",
+  "version": "1.0.0",
+  "description": "Landing Page e plataforma comercial da CS Soluções Digitais",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "e2e": "playwright test",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:retention": "node --env-file-if-exists=.env.local scripts/retention.mjs",
+    "format": "prettier --write src tests scripts *.ts *.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/anonimatoo/MyLandingpage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/anonimatoo/MyLandingpage/issues"
+  },
+  "homepage": "https://github.com/anonimatoo/MyLandingpage#readme",
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.1",
+    "@fontsource-variable/manrope": "^5.3.2",
+    "@neondatabase/serverless": "^1.2.2",
+    "@tailwindcss/postcss": "^4.3.5",
+    "drizzle-orm": "^0.45.4",
+    "lucide-react": "^1.88.0",
+    "motion": "^15.0.1",
+    "next": "^16.5.0",
+    "next-auth": "^5.0.0-beta.32",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-hook-form": "^7.93.0",
+    "recharts": "^3.11.3",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@electric-sql/pglite": "^0.6.1",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "dotenv": "^18.0.10",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "lighthouse": "^13.7.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "overrides": {
+    "@esbuild-kit/core-utils": {
+      "esbuild": "^0.25.12"
+    }
+  },
+  "type": "module"
+}
