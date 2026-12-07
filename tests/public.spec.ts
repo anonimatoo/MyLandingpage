@@ -1,35 +1,53 @@
 import { expect, test } from "@playwright/test";
 test.beforeEach(async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/");
   await page.getByRole("button", { name: "Rejeitar" }).click();
 });
 test("página, promoção, acessibilidade do modal, tema e WhatsApp", async ({
   page,
 }) => {
-  await expect(page.locator("h1")).toContainText("Transformamos");
+  const hero = page.locator("#inicio");
+  await expect(hero.getByRole("heading", { level: 1 })).toHaveText(
+    "Sua Landing Page Profissional começa aqui.",
+  );
+  await expect(hero.locator(".hero-price")).toContainText(/R\$\s*700,00/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.locator("#oferta")).toContainText(/R\$\s*700,00/);
-  const lead = page.getByRole("link", { name: "Quero minha Landing Page" });
+  const lead = hero.getByRole("link", { name: "Quero minha Landing Page" });
   await expect(lead).toHaveAttribute(
     "href",
     /^https:\/\/wa.me\/5513991052512\?text=/,
   );
-  const guide = page.getByRole("button", { name: "O que é uma Landing Page?" });
+  const guide = page
+    .locator("#inicio")
+    .getByRole("button", { name: "O que é uma Landing Page?" });
   await guide.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
   await expect(guide).toBeFocused();
+  await page.getByRole("button", { name: "Ativar tema escuro" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await page.getByRole("button", { name: "Ativar tema claro" }).click();
-  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(page.getByRole("button", { name: "Rejeitar" })).toHaveCount(0);
 });
-test("menu e ausência de rolagem horizontal em smartphone e tablet", async ({
+test("menu responsivo e Hero sem cortes em smartphone, tablet e desktop", async ({
   page,
 }) => {
-  for (const width of [360, 768]) {
+  for (const width of [360, 768, 1280]) {
     await page.setViewportSize({ width, height: 850 });
+    const price = await page.locator(".hero-price strong").boundingBox();
+    expect(price).not.toBeNull();
+    expect(price!.x + price!.width).toBeLessThanOrEqual(width);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBe(width);
+    if (width === 1280) continue;
     await page.getByRole("button", { name: "Abrir menu" }).click();
     await page
       .getByRole("navigation", { name: "Menu principal" })
@@ -93,7 +111,11 @@ test("diagnóstico, cálculo e orçamento", async ({ page }) => {
   await expect(
     dialog.getByRole("link", { name: "Enviar resumo pelo WhatsApp" }),
   ).toBeVisible();
-  await expect(dialog.locator("pre")).toContainText("análise personalizada");
+  await expect(dialog.locator("pre")).toContainText(/R\$\s*700,00/);
+  await dialog.getByRole("button", { name: "Enviar pelo formulário" }).click();
+  await expect(dialog.getByLabel("Sobre o projeto")).toHaveValue(
+    /R\$\s*700,00/,
+  );
 });
 test("gerador de link exporta QR e cartão exporta imagem", async ({ page }) => {
   await page
@@ -180,7 +202,7 @@ test("axe e navegação por teclado em 320px, tema claro e modal", async ({
       "wcag21aa",
     ]);
   expect((await axe().analyze()).violations).toEqual([]);
-  await page.getByRole("button", { name: "Ativar tema claro" }).click();
+  await page.getByRole("button", { name: "Ativar tema escuro" }).click();
   expect((await axe().analyze()).violations).toEqual([]);
   await page
     .getByRole("button", { name: "Experimentar uma demonstração" })
