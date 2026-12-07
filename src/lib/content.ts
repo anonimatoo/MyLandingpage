@@ -183,10 +183,9 @@ export const pageSchema = z.object({
 export type Site = z.infer<typeof pageSchema>;
 export const defaults: Site = {
   name: "CS Soluções Digitais",
-  headline:
-    "Transformamos ideias em soluções digitais que geram oportunidades.",
+  headline: "Sua Landing Page Profissional começa aqui.",
   intro:
-    "Landing Pages profissionais, ferramentas inteligentes, sistemas personalizados e soluções digitais desenvolvidas para destacar seu negócio.",
+    "Destaque seu negócio na internet com uma página moderna, estratégica e desenvolvida para gerar oportunidades.",
   slogan: "Tecnologia, criatividade e inovação para impulsionar seu negócio.",
   about:
     "A CS SOLUÇÕES DIGITAIS nasceu com o propósito de transformar necessidades reais em soluções tecnológicas eficientes. Desenvolvemos páginas profissionais, ferramentas digitais, sistemas e automações que ajudam profissionais e empresas a fortalecer sua presença digital, otimizar processos e criar novas oportunidades.",
@@ -477,7 +476,7 @@ export const defaults: Site = {
   },
   buttons: {
     quote: "Solicitar orçamento",
-    hero: "Solicitar orçamento",
+    hero: "Quero minha Landing Page",
     demo: "Experimentar uma demonstração",
   },
 };

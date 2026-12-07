@@ -391,6 +391,20 @@ const subscribeStorage = (listener: () => void) => {
     window.removeEventListener("cs-preference", listener);
   };
 };
+const subscribeTheme = (listener: () => void) => {
+  const syncTheme = (event: StorageEvent) => {
+    if (event.key === "cs-theme" || event.key === null) {
+      document.documentElement.dataset.theme =
+        event.newValue === "dark" ? "dark" : "light";
+    }
+  };
+  window.addEventListener("storage", syncTheme);
+  const unsubscribe = subscribeStorage(listener);
+  return () => {
+    window.removeEventListener("storage", syncTheme);
+    unsubscribe();
+  };
+};
 const announcePreference = () =>
   window.dispatchEvent(new Event("cs-preference"));
 
@@ -405,15 +419,9 @@ export default function Landing({
 }) {
   const reducedMotion = useReducedMotion();
   const dark = useSyncExternalStore(
-    subscribeStorage,
-    () => {
-      try {
-        return localStorage.getItem("cs-theme") !== "light";
-      } catch {
-        return document.documentElement.dataset.theme !== "light";
-      }
-    },
-    () => true,
+    subscribeTheme,
+    () => document.documentElement.dataset.theme === "dark",
+    () => false,
   );
   const consent = useSyncExternalStore(
     subscribeStorage,
@@ -444,9 +452,6 @@ export default function Landing({
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, [menu]);
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? "dark" : "light";
-  }, [dark]);
   usePageView(!preview, consent);
   useEffect(() => {
     const update = () => setPromotionVisible(promotionLive(site.promotion));
@@ -655,27 +660,11 @@ export default function Landing({
               <p className="eyebrow hero-label">
                 <span /> ESTÚDIO DE DESENVOLVIMENTO DIGITAL
               </p>
-              <h1>
-                {site.headline ===
-                "Transformamos ideias em soluções digitais que geram oportunidades." ? (
-                  <>
-                    <span>Transformamos</span>
-                    <br /> ideias em{" "}
-                    <em>
-                      soluções
-                      <br className="desktop-break" /> digitais
-                    </em>{" "}
-                    que geram
-                    <br className="desktop-break" /> oportunidades.
-                  </>
-                ) : (
-                  site.headline
-                )}
-              </h1>
+              <h1>{site.headline}</h1>
               <p className="hero-description">{site.intro}</p>
               {promotionVisible && (
                 <p className="hero-price">
-                  Landing Page profissional por{" "}
+                  <span>Investimento de apenas</span>{" "}
                   <strong>{money(site.promotion.price)}</strong>
                 </p>
               )}
