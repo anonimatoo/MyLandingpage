@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await readSite();
   const canonical = siteUrl();
   const images =
-    "https://cssolucoesdigitais.vercel.app/images/og-cs-promocional-v2.jpg";
+    "https://cssolucoesdigitais.vercel.app/images/og-cs-promocional-v3.jpg";
   return {
     metadataBase: canonical ? new URL(canonical) : undefined,
     title: site.seo.title,
