@@ -7,7 +7,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const site = await readSite();
   const canonical = siteUrl();
   const images =
-    site.seo.sharingImage || (canonical && canonical + "/images/hero.webp");
+    "https://cssolucoesdigitais.vercel.app/images/og-cs-promocional-v2.jpg";
   return {
     metadataBase: canonical ? new URL(canonical) : undefined,
     title: site.seo.title,
@@ -21,13 +21,22 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: "pt_BR",
       type: "website",
       url: canonical,
-      images: images ? [images] : undefined,
+      images: [
+        {
+          url: images,
+          secureUrl: images,
+          width: 1200,
+          height: 630,
+          type: "image/jpeg",
+          alt: "CS Soluções Digitais — Landing Page Profissional",
+        },
+      ],
     },
     twitter: {
       card: "summary_large_image",
       title: site.seo.title,
       description: site.seo.description,
-      images: images ? [images] : undefined,
+      images: [images],
     },
   };
 }
