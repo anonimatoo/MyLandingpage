@@ -28,7 +28,14 @@ import {
   YAxis,
 } from "recharts";
 import { useForm } from "react-hook-form";
-import { type Site, money, phone, segments, wa } from "@/lib/content";
+import {
+  type Site,
+  money,
+  phone,
+  promotionLive,
+  segments,
+  wa,
+} from "@/lib/content";
 import { track } from "@/lib/events";
 import { diagnosis, diagnosisQuestions, opportunity } from "@/lib/calculations";
 import { Whats } from "./landing";
@@ -841,7 +848,13 @@ function DigitalCard({ site }: { site: Site }) {
     </div>
   );
 }
-function Budget({ site }: { site: Site }) {
+function Budget({
+  site,
+  onQuote,
+}: {
+  site: Site;
+  onQuote: (message: string) => void;
+}) {
   const types = [
     "Landing Page",
     "Site institucional",
@@ -864,7 +877,11 @@ function Budget({ site }: { site: Site }) {
     [summary, setSummary] = useState("");
   const selected = [type, ...options];
   const prices = selected.map(
-    (item) => site.prices.find((p) => p.name === item)?.amount,
+    (item) =>
+      site.prices.find((p) => p.name === item)?.amount ??
+      (item === "Landing Page" && promotionLive(site.promotion)
+        ? site.promotion.price
+        : undefined),
   );
   const available = prices.every((p) => p !== undefined);
   const total = prices.reduce<number>((acc, n) => acc + (n ?? 0), 0);
@@ -935,6 +952,9 @@ function Budget({ site }: { site: Site }) {
           <Whats site={site} context="orcamento" message={summary}>
             Enviar resumo pelo WhatsApp
           </Whats>
+          <button className="button secondary" onClick={() => onQuote(summary)}>
+            Enviar pelo formulário
+          </button>
         </div>
       )}
     </div>
@@ -1070,10 +1090,12 @@ export default function Tools({
   tool,
   site,
   segment,
+  onQuote,
 }: {
   tool: Tool;
   site: Site;
   segment?: string;
+  onQuote: (message: string) => void;
 }) {
   const views: Record<Tool, ReactNode> = {
     simulador: <Simulator site={site} segment={segment} />,
@@ -1081,7 +1103,7 @@ export default function Tools({
     calculadora: <Calculator />,
     whatsapp: <WhatsGenerator />,
     cartao: <DigitalCard site={site} />,
-    orcamento: <Budget site={site} />,
+    orcamento: <Budget site={site} onQuote={onQuote} />,
     "raio-x": <PageSpeed site={site} />,
   };
   return views[tool];

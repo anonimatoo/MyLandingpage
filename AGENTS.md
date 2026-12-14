@@ -1,0 +1,8 @@
+# CS Soluções Digitais
+
+- Trabalhe exclusivamente no Codex. O GitHub `anonimatoo/MyLandingpage` é a fonte oficial. Preserve o histórico e alterações locais. Use `feature/*` e `fix/*` para trabalho, `homologacao` para Preview e `main` para produção. Verifique o vínculo e a branch de produção da Vercel antes de publicar. Produção e suas migrações exigem autorização explícita.
+- Use Node.js 24, npm e o lockfile versionado. A aplicação é um monólito Next.js App Router com React, TypeScript e Tailwind. Preserve componentes de servidor e processamento local no Digital Lab. O Raio-X é a única integração externa de análise das ferramentas.
+- Rotas ficam em `src/app`, componentes em `src/components`, regras em `src/lib` e persistência em `src/db` e `drizzle`. Valide entradas com os schemas existentes e exija autorização Auth.js pelo ID GitHub em toda operação administrativa. Preserve separação de ambientes e consentimento de métricas.
+- Armazene segredos no ambiente e mantenha apenas exemplos em `.env.example`. Use o projeto Vercel existente `meuprojeto` da equipe `clayron-silva-s-projects`. Evite serviços pagos sem autorização, APIs de IA, arquivos ZIP e ambientes paralelos.
+- Comunique interfaces e documentação em português brasileiro. Use `America/Sao_Paulo` para relatórios comerciais. Mantenha código e migrações reproduzíveis e rode testes direcionados antes da validação completa.
+- Validação completa: `npm ci`, `npm run lint`, `npm run typecheck`, `npm run test`, `npm run build`, `npm run test:e2e` e `npm audit`. Atualize `PROGRESS.md` nas etapas relevantes. Consulte `docs/DEPLOYMENT.md` para integrações reais.

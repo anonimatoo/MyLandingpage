@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { and, eq, lt } from "drizzle-orm";
 import { z } from "zod";
 import { db } from "@/db";
-import { pageScans } from "@/db/schema";
+import { pageScans, rateBuckets } from "@/db/schema";
 import { body, json, limited, sameOrigin } from "@/lib/request";
 import { assertPublicDomain, publicUrl } from "@/lib/public-url";
 export const maxDuration = 40;
@@ -57,15 +57,45 @@ export async function POST(req: Request) {
   } catch {
     return json("O Raio-X está temporariamente indisponível.", 503);
   }
+  const id = createHash("sha256")
+    .update(query.strategy + "|" + target.href)
+    .digest("hex");
+  const leaseId = "pagespeed:" + id;
+  const leaseUntil = new Date(Date.now() + 60_000);
+  let claimed = false;
   try {
-    const id = createHash("sha256")
-      .update(query.strategy + "|" + target.href)
-      .digest("hex");
-    const cached = await client.query.pageScans.findFirst({
-      where: eq(pageScans.id, id),
-    });
+    const readCache = () =>
+      client.query.pageScans.findFirst({ where: eq(pageScans.id, id) });
+    const cached = await readCache();
     if (cached && cached.expiresAt.getTime() > Date.now())
       return Response.json(cached.result);
+    const [lease] = await client
+      .insert(rateBuckets)
+      .values({ id: leaseId, count: 1, expiresAt: leaseUntil })
+      .onConflictDoUpdate({
+        target: rateBuckets.id,
+        set: { expiresAt: leaseUntil },
+        setWhere: lt(rateBuckets.expiresAt, new Date()),
+      })
+      .returning({ id: rateBuckets.id });
+    if (!lease)
+      return Response.json(
+        {
+          message:
+            "Uma análise deste endereço já está em andamento. Tente novamente em instantes.",
+        },
+        { status: 409, headers: { "Retry-After": "10" } },
+      );
+    claimed = true;
+    const refreshed = await readCache();
+    if (refreshed && refreshed.expiresAt.getTime() > Date.now())
+      return Response.json(refreshed.result);
+    const cacheHours = Number(process.env.PAGESPEED_CACHE_HOURS || 6);
+    if (!Number.isSafeInteger(cacheHours) || cacheHours < 1 || cacheHours > 168)
+      return json(
+        "A validade do cache do Raio-X precisa ser configurada.",
+        503,
+      );
     const rawQuota = process.env.PAGESPEED_DAILY_BUDGET;
     const quota = rawQuota ? Number(rawQuota) : 50;
     if (!Number.isSafeInteger(quota) || quota < 1 || quota > 1000)
@@ -149,7 +179,7 @@ export async function POST(req: Request) {
     const values = {
       id,
       result,
-      expiresAt: new Date(Date.now() + 6 * 3600_000),
+      expiresAt: new Date(Date.now() + cacheHours * 3600_000),
     };
     await client
       .insert(pageScans)
@@ -158,5 +188,18 @@ export async function POST(req: Request) {
     return Response.json(result);
   } catch {
     return json("Não foi possível concluir a análise técnica agora.", 502);
+  } finally {
+    if (claimed)
+      await client
+        .delete(rateBuckets)
+        .where(
+          and(
+            eq(rateBuckets.id, leaseId),
+            eq(rateBuckets.expiresAt, leaseUntil),
+          ),
+        )
+        .catch(() => {
+          // A reserva expira mesmo se o banco estiver indisponível.
+        });
   }
 }

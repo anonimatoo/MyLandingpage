@@ -2,6 +2,12 @@ name: Qualidade
 on:
   pull_request:
   push:
+    branches:
+      - main
+      - homologacao
+concurrency:
+  group: quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -19,5 +25,5 @@ jobs:
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - run: npm run e2e
+      - run: npm run test:e2e
       - run: npm audit --omit=dev --audit-level=moderate

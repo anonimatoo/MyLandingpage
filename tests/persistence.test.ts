@@ -177,7 +177,12 @@ it("consulta o PageSpeed no endpoint previsto, preserva métricas ausentes e usa
   );
   try {
     const payload = { url: "https://example.com/", strategy: "mobile" };
-    const first = await scan(req("/api/pagespeed", payload));
+    const concurrent = await Promise.all([
+      scan(req("/api/pagespeed", payload)),
+      scan(req("/api/pagespeed", payload)),
+    ]);
+    expect(concurrent.map(({ status }) => status).sort()).toEqual([200, 409]);
+    const first = concurrent.find(({ ok }) => ok)!;
     expect(first.status).toBe(200);
     expect(await first.json()).toMatchObject({
       scores: { performance: 87, seo: null },
